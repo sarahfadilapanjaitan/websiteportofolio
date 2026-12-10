@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Sara Fadila Panjaitan</title><meta name="theme-color" content="#050510">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body><header class="nav"><button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav id="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html" class=active>Contact</a></nav></header><main><section class="wrap cwrap"><h1 class="about-title">Hubungi saya</h1><div class="cgrid">
+<div class="ccard"><h2 class="grad-t">Hubungi</h2><p class="cs">Ada yang mau didiskusikan? Langsung kirim pesan saja ya.</p>
+<form id="form" novalidate>
+<label>Nama<span class="fld"><i>&#9786;</i><input id="nama" type="text" placeholder="Nama Anda" autocomplete="name"></span><small></small></label>
+<label>Email<span class="fld"><i>&#9993;</i><input id="email" type="email" placeholder="Email Anda" autocomplete="email"></span><small></small></label>
+<label>Pesan<span class="fld"><i>&#9998;</i><textarea id="pesan" rows="5" placeholder="Pesan Anda"></textarea></span><small></small></label>
+<button class="btn full" type="submit">Kirim Pesan</button><p id="ok" class="ok" hidden>Pesan terkirim. Terima kasih sudah menghubungi!</p></form>
+<h3 class="find">FIND ME</h3>
+<a class="soc" href="https://instagram.com/sarafadilabr" target="_blank" rel="noopener"><span class="sb ig">IG</span><div><b>Instagram</b><small>@sarafadilabr</small></div><em>&#8599;</em></a>
+<a class="soc" href="https://tiktok.com/@pinkyuuuy" target="_blank" rel="noopener"><span class="sb tt">TT</span><div><b>TikTok</b><small>@pinkyuuuy</small></div><em>&#8599;</em></a>
+<a class="soc" href="https://github.com/sarahfadilapanjaitan" target="_blank" rel="noopener"><span class="sb gh">GH</span><div><b>GitHub</b><small>@sarahfadilapanjaitan</small></div><em>&#8599;</em></a></div>
+<div class="ccard"><div class="chead"><span class="cic">&#9993;</span><b>Komentar</b> <span id="cCount">(0)</span></div>
+<form id="cForm" novalidate>
+<label>Nama<input id="cNama" type="text" placeholder="Masukkan nama kamu"><small></small></label>
+<label>Komentar<textarea id="cText" rows="5" placeholder="Tulis komentar kamu di sini..."></textarea><small></small></label>
+<label>Foto Profil (opsional)<input id="cFile" type="file" accept="image/*"><small></small></label>
+<p class="hint">Ukuran file maksimal 5 MB</p>
+<button class="btn full" type="submit">Kirim Komentar</button></form>
+<ul id="cList" class="clist"><li class="empty">Belum ada komentar. Jadilah yang pertama!</li></ul></div></div></section></main>
+<footer class="ft"><div class="ft-grid">
+<div><a class="ft-logo" href="index.html"><span>&gt;_</span> Sara<b>.dev</b></a><p>Membangun website yang rapi, responsif, dan interaktif dengan HTML5, CSS3, dan JavaScript.</p></div>
+<div><h4>NAVIGASI</h4><a href="index.html">Beranda</a><a href="about.html">Tentang Saya</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Kontak</a></div>
+<div><h4>TERHUBUNG</h4><div class="ft-soc"><a href="https://github.com/sarahfadilapanjaitan" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="https://instagram.com/sarafadilabr" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://tiktok.com/@pinkyuuuy" target="_blank" rel="noopener" aria-label="TikTok">TT</a></div></div></div>
+<div class="ft-bot"><span>&copy; 2026 Sara Fadila Panjaitan. Dibuat untuk UAS Desain Web, AMIK ITMI.</span><button id="toTop" type="button">Kembali ke Atas &uarr;</button></div></footer>
+<script src="js/script.js"></script>
+<script>
+/* Kirim Pesan -> Web3Forms (masuk ke email Sara) */
+document.addEventListener('submit', async function (e) {
+  if (e.target.id !== 'form') return;
+  e.preventDefault();
+  e.stopPropagation();
+  var f = e.target, btn = f.querySelector('button[type=submit]'), ok = document.getElementById('ok');
+  var data = { nama: document.getElementById('nama'), email: document.getElementById('email'), pesan: document.getElementById('pesan') };
+  var valid = true;
+  function err(el, msg) { var s = el.closest('label').querySelector('small'); s.textContent = msg; s.style.color = '#f87171'; if (msg) valid = false; }
+  err(data.nama, data.nama.value.trim() ? '' : 'Nama wajib diisi');
+  err(data.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.value.trim()) ? '' : 'Email tidak valid');
+  err(data.pesan, data.pesan.value.trim() ? '' : 'Pesan wajib diisi');
+  if (!valid) return;
+  btn.disabled = true; btn.textContent = 'Mengirim...'; ok.hidden = true;
+  try {
+    var res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: 'b8e48b94-6729-4b49-a7b9-7345703876df',
+        subject: 'Pesan baru dari website portofolio',
+        from_name: 'Portofolio Sara',
+        name: data.nama.value.trim(), email: data.email.value.trim(), message: data.pesan.value.trim()
+      })
+    });
+    var json = await res.json();
+    if (!json.success) throw new Error(json.message);
+    ok.textContent = 'Pesan terkirim. Terima kasih sudah menghubungi!'; ok.style.color = '';
+    f.reset();
+  } catch (x) {
+    ok.textContent = 'Pesan gagal terkirim. Cek koneksi internet lalu coba lagi.'; ok.style.color = '#f87171';
+  }
+  ok.hidden = false; btn.disabled = false; btn.textContent = 'Kirim Pesan';
+}, true);
+</script>
+<script>
+/* Komentar -> Supabase */
+(function () {
+  var URL_API = 'https://iypfquukwqwxsuoggfsv.supabase.co/rest/v1/comments';
+  var KEY = 'sb_publishable_8IPZBzKzahPCZy2JX_QObQ_-86fh4B2';
+  var nama = document.getElementById('cNama');
+  var teks = document.getElementById('cText');
+  var list = document.getElementById('cList');
+  var count = document.getElementById('cCount');
+  nama.maxLength = 50;
+  teks.maxLength = 500;
+
+  function info(pesan) {
+    var li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = pesan;
+    list.replaceChildren(li);
+  }
+
+  async function muat() {
+    try {
+      var res = await fetch(URL_API + '?select=*&order=created_at.desc', { headers: { apikey: KEY } });
+      if (!res.ok) throw new Error(await res.text());
+      var data = await res.json();
+      count.textContent = '(' + data.length + ')';
+      if (!data.length) return info('Belum ada komentar. Jadilah yang pertama!');
+      list.replaceChildren.apply(list, data.map(function (k) {
+        var li = document.createElement('li');
+        li.style.cssText = 'display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);overflow-wrap:anywhere';
+        var b = document.createElement('b');
+        b.textContent = k.nama;
+        var w = document.createElement('small');
+        w.textContent = ' · ' + new Date(k.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        var p = document.createElement('p');
+        p.textContent = k.komentar;
+        li.append(b, w, p);
+        return li;
+      }));
+    } catch (x) {
+      console.error(x);
+      info('Komentar gagal dimuat.');
+    }
+  }
+
+  function err(el, msg) {
+    var s = el.closest('label').querySelector('small');
+    s.textContent = msg;
+    s.style.color = '#f87171';
+  }
+
+  document.addEventListener('submit', async function (e) {
+    if (e.target.id !== 'cForm') return;
+    e.preventDefault();
+    e.stopPropagation();
+    var n = nama.value.trim(), t = teks.value.trim();
+    err(nama, n ? '' : 'Nama wajib diisi');
+    err(teks, t ? '' : 'Komentar wajib diisi');
+    if (!n || !t) return;
+    var btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Mengirim...';
+    try {
+      var res = await fetch(URL_API, {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ nama: n, komentar: t })
+      });
+      if (!res.ok) throw new Error(await res.text());
+      e.target.reset();
+      await muat();
+    } catch (x) {
+      console.error(x);
+      err(teks, 'Komentar gagal terkirim. Coba lagi.');
+    }
+    btn.disabled = false; btn.textContent = 'Kirim Komentar';
+  }, true);
+
+  muat();
+})();
+</script>
+</body></html>
