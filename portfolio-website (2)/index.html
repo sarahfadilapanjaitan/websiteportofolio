@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Sara Fadila Panjaitan</title><meta name="theme-color" content="#050510">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+    <div id="loader">
+  <style>
+    #loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050510;color:#fff;font-family:Inter,sans-serif;transition:opacity .6s,visibility .6s}
+    #loader.done{opacity:0;visibility:hidden}
+    #loader .num{font-size:96px;font-weight:800;line-height:1}
+    #loader .num small{font-size:36px;color:#3b82f6}
+    #loader .bar{width:min(260px,70vw);height:2px;background:#1e293b;margin:18px 0 12px}
+    #loader .bar i{display:block;height:100%;width:0;background:#3b82f6}
+    #loader p{font-size:13px;color:#94a3b8;margin:0}
+  </style>
+  <div class="num"><span id="lNum">0</span><small>%</small></div>
+  <div class="bar"><i id="lBar"></i></div>
+  <p>Memuat assets...</p>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('loader');
+  try { if (sessionStorage.getItem('loaded')) { el.remove(); return; } } catch (e) {}
+  var num = document.getElementById('lNum'), bar = document.getElementById('lBar');
+  var start = null, ready = false;
+  window.addEventListener('load', function () { ready = true; });
+  document.documentElement.style.overflow = 'hidden';
+
+  function step(t) {
+    if (start === null) start = t;
+    var ms = t - start;
+    var p = Math.min(100, Math.floor(ms / 25)); // 25 = kecepatan, makin besar makin lambat
+    if (!ready && ms < 6000) p = Math.min(p, 99);
+    num.textContent = p;
+    bar.style.width = p + '%';
+    if (p < 100) return requestAnimationFrame(step);
+    try { sessionStorage.setItem('loaded', '1'); } catch (e) {}
+    setTimeout(function () {
+      el.classList.add('done');
+      document.documentElement.style.overflow = '';
+      setTimeout(function () { el.remove(); }, 600);
+    }, 300);
+  }
+  requestAnimationFrame(step);
+})();
+</script><header class="nav"><button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav id="menu"><a href="index.html" class=active>Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav></header><main><section class="hero"><div class="hero-text">
+<h1><span class="grad">Welcome to</span><br>My Portofolio</h1>
+<p class="sub"><span id="typed"></span><b class="cursor">|</b></p>
+<p class="lead">Aku suka ngulik hal baru, bereksperimen dengan kode, dan melihat ide random berubah jadi sesuatu yang nyata. Dunia web punya banyak hal menarik buat dieksplorasi, mulai dari visual, animasi, sampai interaksi yang bikin pengalaman digital terasa lebih hidup. Setiap project punya cerita dan prosesnya sendiri :D, dan itu yang bikin semuanya seru buat dijalanin.</p>
+<div class="btns"><a class="btn" href="services.html">Lihat Projek &rarr;</a><a class="btn ghost" href="contact.html">Hubungi Saya</a></div></div>
+<div class="lanyard" aria-hidden="true"><div class="strap"><span>Sara Fadila Panjaitan</span></div><div class="clip"></div>
+<div class="badge"><div class="bt"><b>JUNIOR</b><small>AMIK ITMI</small></div><h3>WEB DEV</h3><div class="photo"><img src="img/poto1.jpeg"alt="Foto Sara Fadila" class="foto-kartu"></div><div class="nm">SARA FADILA</div></div></div></section>
+<section class="wrap"><h2>Sekilas tentang saya</h2><div class="grid3">
+<div class="card"><h3>Mahasiswi Informatika</h3><p>Kuliah di AMIK ITMI semester III dan sedang mendalami pemrograman web.</p></div>
+<div class="card"><h3>Suka Desain Tampilan</h3><p>Senang merapikan tata letak dan memilih warna supaya website enak dilihat.</p></div>
+<div class="card"><h3>Terus Belajar</h3><p>Sekarang belajar HTML, CSS, JavaScript, README js,style css, firebase,netlify, dan cara memakai GitHub.</p></div></div></section></main>
+<footer class="ft"><div class="ft-grid">
+<div><a class="ft-logo" href="index.html"><span>&gt;_</span> Sara<b>.dev</b></a><p>Membangun website yang rapi, responsif, dan interaktif dengan HTML5, CSS3, dan JavaScript.</p></div>
+<div><h4>NAVIGASI</h4><a href="index.html">Beranda</a><a href="about.html">Tentang Saya</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Kontak</a></div>
+<div><h4>TERHUBUNG</h4><div class="ft-soc"><a href="https://github.com/sarahfadilapanjaitan" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="https://instagram.com/sarafadilabr" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://tiktok.com/@pinkyuuuy" target="_blank" rel="noopener" aria-label="TikTok">TT</a></div></div></div>
+<script src="js/script.js"></script></body></html>

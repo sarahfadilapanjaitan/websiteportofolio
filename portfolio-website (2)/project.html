@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Proyek | Sara Fadila Panjaitan</title>
+<meta name="theme-color" content="#050510">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail { max-width: 1100px; margin: 0 auto; padding: 110px 24px 60px; }
+  .jejak { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
+  .isi { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .isi h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 20px; }
+  .isi p { line-height: 1.7; margin: 0 0 32px; }
+  .isi img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1e2a5e; }
+  .tek { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+  .tek li { padding: 12px 18px; border: 1px solid #1e2a5e; border-radius: 12px; background: #0d1430; font-weight: 700; }
+  .tek li { display: flex; align-items: center; gap: 10px; }
+  .tek li img { width: 20px; height: 20px; border: 0; border-radius: 0; }
+  @media (max-width: 800px) { .isi { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" class="active">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+</header>
+
+<main class="detail">
+  <div class="jejak"><a class="btn ghost" href="services.html">&larr; Back</a><span id="nama">Projects</span></div>
+  <div class="isi">
+    <div>
+      <h1 id="judul">Proyek tidak ditemukan</h1>
+      <p id="keterangan">Silakan pilih proyek dari halaman Services.</p>
+      <h3>Technologies Used</h3>
+      <ul class="tek" id="tek"></ul>
+    </div>
+    <img id="gambar" alt="" hidden>
+  </div>
+</main>
+
+<script src="js/script.js"></script>
+<script>
+  // Ubah judul, gambar, dan keterangan proyek di sini
+  const proyek = {
+    "saramart": ["Saramart", "saramart.png",
+      "Saramart adalah website toko yang memudahkan pembeli mencari produk, melihat kategori dan diskon, serta memasukkan belanjaan ke keranjang. Tersedia juga panel admin untuk mengelola produk, stok, pesanan, dan laporan."],
+    "data-karyawan": ["Data Karyawan", "karyawan.png",
+      "Website registrasi data karyawan wedding untuk mencatat identitas, jabatan, status, dan keahlian setiap karyawan. Data yang tersimpan bisa dilihat secara rinci dan diedit kembali."],
+    "dunia-gadget": ["Dunia Gadget", "gadget.png",
+      "Dunia Gadget adalah website bertema teknologi yang menampilkan berbagai informasi seputar gadget dengan tampilan yang rapi dan mudah dijelajahi."],
+    "alternative-universe": ["Alternative Universe", "au.png",
+      "Alternative Universe adalah website bertema cerita AU, dirancang dengan tampilan yang nyaman supaya pembaca betah menjelajahi setiap ceritanya."],
+    "randomate": ["RandoMate", "randomate.png",
+      "RandoMate adalah aplikasi untuk mengacak daftar nama menjadi beberapa kelompok secara cepat. Setiap kelompok mendapat ketua, dan hasilnya bisa langsung disalin."]
+  };
+
+  const data = proyek[new URLSearchParams(location.search).get("p")];
+  if (data) {
+    const [judul, file, keterangan] = data;
+    document.getElementById("nama").textContent = "Projects  >  " + judul;
+    // Sesuaikan teknologi tiap proyek di sini: [nama, ikon]
+    const web = [["HTML", "html5"], ["CSS", "css3"], ["JavaScript", "javascript"], ["VS Code", "vscode"]];
+    const mobile = [["Flutter", "flutter"], ["Dart", "dart"], ["VS Code", "vscode"]];
+    (judul === "RandoMate" ? mobile : web).forEach(([nama, ikon]) => {
+      const li = document.createElement("li");
+      const img = document.createElement("img");
+      img.src = `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${ikon}/${ikon}-original.svg`;
+      img.alt = "";
+      li.append(img, nama);
+      document.getElementById("tek").appendChild(li);
+    });
+    const gambar = document.getElementById("gambar");
+    gambar.onload = () => gambar.hidden = false;
+    gambar.alt = "Tampilan " + judul;
+    gambar.src = "img/" + file;
+  }
+</script>
+</body>
+</html>
